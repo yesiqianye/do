@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { ChevronRight, Coins, Heart, Minus, Sparkles } from 'lucide-react'
+import { Check, ChevronRight, Coins, Heart, Minus, ScrollText, Sparkles } from 'lucide-react'
 import { art, BrushButton, Heading, Modal } from './Common'
 import { CardFace, DeckGrid } from './Cards'
 import { Scenery } from './Battle'
 import type { Dispatch } from './Battle'
 import { cardInfo, cardName, cardPrice, relics } from '../game/cards'
 import type { Card } from '../game/cards'
-import { issue, RELIC_PRICE, REMOVE_PRICE, removable, restAmount, teaBonus } from '../game/run'
+import { describeChoice, issue, RELIC_PRICE, REMOVE_PRICE, removable, restAmount, teaBonus } from '../game/run'
 import { stories } from '../game/events'
 import { currentStop } from '../game/route'
 import { areas, difficulties, spirits } from '../game/spirits'
@@ -100,6 +100,9 @@ export function Rest({ run, dispatch }: StopProps) {
 
 export function EventStop({ run, dispatch }: StopProps) {
   const story = stories[run.seenEvents.at(-1)!]
+  const [choice, select] = useState<number>()
+  const valid = choice != null && !issue(run, story.choices[choice])
+  const preview = valid ? describeChoice(run, story.choices[choice]) : undefined
   return <section className="encounter vignette story">
     <img className="scene" src={art(story.scene)} alt="" />
     <div className="vignette-copy">
@@ -108,12 +111,23 @@ export function EventStop({ run, dispatch }: StopProps) {
       <div className="decisions">
         {story.choices.map((opt, index) => {
           const reason = issue(run, opt)
-          return <button key={opt.label} disabled={!!reason} onClick={() => dispatch({ type: 'event', index })}>
+          return <button key={opt.label} disabled={!!reason} aria-pressed={choice === index}
+            aria-controls="event-explanation" onClick={() => select(choice === index ? undefined : index)}>
             <span><b>{opt.label}</b><small>{opt.detail}{reason && ' · ' + reason}</small></span>
-            <ChevronRight />
+            {choice === index ? <Check aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
           </button>
         })}
       </div>
+      <div id="event-explanation" className="event-explanation" role="status" aria-live="polite" aria-atomic="true">
+        {preview ? <>
+          <strong>{preview.name}</strong>
+          <span>{preview.effect}</span>
+          {preview.changes.length > 0 && <small>{preview.changes.join('　')}</small>}
+        </> : <span className="explain-hint"><ScrollText aria-hidden="true" />选一项查看影响，确定前可改选</span>}
+      </div>
+      <BrushButton disabled={!valid} onClick={() => {
+        if (valid) dispatch({ type: 'event', index: choice })
+      }}>确定</BrushButton>
     </div>
   </section>
 }

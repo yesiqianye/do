@@ -81,7 +81,7 @@ export function Info({ run, view, onClose, inspect }: InfoProps) {
       <h3>再出 {5 - (b?.moon ?? 0)} 张牌，触发月映</h3>
       <p>每打出 5 张牌，第 5 张额外生效一次，不多耗灯火。进度跨回合保留。新战斗开始时重置。用低费牌调好顺序，把月映留给强力牌。</p>
       <p>牌角数字是所需灯火。每回合补满 3 点，剩余灯火不会保留。手牌最多 8 张。标有「消散」的牌每场只能打出一次。</p>
-      <p>点击牌或向上拖动出牌。触屏先点选，再点一次打出。也可用数字键 1–8 出牌，空格结束回合。</p>
+      <p>点击手牌选中，再点取消。向上拖过金线，松开出牌，拖回手中可取消。数字键 1–8 选牌，按 ↑ 打出，空格结束回合。</p>
     </div>}
     {(player || view === 'enemy') && <div className="prose">
       <img className="portrait" src={art('spirits/' + (player ? 'fox' : b!.id))} alt="" />

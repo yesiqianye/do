@@ -144,7 +144,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
 .still .motes { display: none; }
 .toast {
   position: fixed; top: calc(var(--hud) + 2.6dvh); left: 50%; z-index: 22;
-  background: url('/art/ink.webp') center / 100% 100% no-repeat;
+  background: url('/art/ink.avif') center / 100% 100% no-repeat;
   transform: translateX(-50%); pointer-events: none; text-align: center;
   color: var(--cream); font-size: 1.07rem; letter-spacing: .055em;
   padding: .7em 2em; width: max-content; max-width: 90%;

@@ -48,7 +48,7 @@
 .deck-grid .card-button { width: 100%; }
 .card-button:disabled { filter: saturate(.36) brightness(.73); opacity: 1; }
 @media (hover: hover) {
-  button.card-button:enabled:hover { transform: translateY(-.25rem); filter: brightness(1.06) drop-shadow(0 0 .5rem #ffd98877); }
+  button.card-button:not(.held):enabled:hover { transform: translateY(-.25rem); filter: brightness(1.06) drop-shadow(0 0 .5rem #ffd98877); }
 }
 @media (max-width: 650px) {
   .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,6 +1,6 @@
 import { cardIds, cardInfo, cardName, cardPrice, cards, relicIds, relics } from './cards.ts'
 import type { Card, CardId, Rarity, RelicId } from './cards.ts'
-import { beginBattle, endTurn, playCard, restore } from './combat.ts'
+import { beginBattle, ECHO_AT, endTurn, playCard, restore } from './combat.ts'
 import { hashSeed, pick, roll, shuffled } from './random.ts'
 import { currentStop, makeRoute, options } from './route.ts'
 import { stories } from './events.ts'
@@ -139,18 +139,74 @@ export function issue(run: Run, choice: Choice) {
   if (choice.upgrade && run.deck.filter(c => !c.plus).length < choice.upgrade) return '可强化的牌不足'
 }
 
+// A preview must not advance the random stream or change the player's inventory.
+// For a random relic these are the resources just before receiving the item.
+function eventResources(run: Run, choice: Choice) {
+  const maxHp = run.maxHp + (choice.maxHp ?? 0)
+  const hp = Math.min(maxHp, run.hp + Math.max(0, choice.maxHp ?? 0) + (choice.life ?? 0))
+  return { maxHp, hp, coins: run.coins + (choice.coins ?? 0) }
+}
+
+export function describeChoice(run: Run, choice: Choice) {
+  const { hp, maxHp, coins } = eventResources(run, choice)
+  const changes: string[] = []
+  if (choice.life || choice.maxHp) changes.push(
+    hp === run.hp && maxHp === run.maxHp ? '生命已满' :
+      `${choice.relic === 'random' ? '抽取前' : ''}生命 ${run.hp}/${run.maxHp} → ${hp}/${maxHp}`,
+  )
+  if (choice.coins) changes.push(`铜钱 ${run.coins} → ${coins}`)
+  let name: string, effect: string
+  if (choice.card) {
+    const spec = cardInfo({ id: choice.card, plus: !!choice.plus })
+    name = `${spec.name}${choice.plus ? '⁺' : ''} · ${spec.style} · ${spec.cost} 灯火`
+    effect = spec.text.replace(' 消散', '每场只能打出一次。')
+    if (!effect.endsWith('。')) effect += '。'
+    if (spec.power) effect += '每点力量使每段攻击伤害加 1。'
+    if (spec.burn) effect += '敌人行动前按层数扣血，随后减少 2 层。'
+    if (spec.weak) effect += '虚弱使敌人的攻击伤害降低 25%。'
+    if (choice.card === 'crescent') effect += `每打出 ${ECHO_AT} 张牌，最后一张生效两次。`
+  } else if (choice.relic === 'random') {
+    const left = relicIds.filter(id => !run.relics.includes(id)).length
+    name = '随机信物'
+    effect = `从尚未持有的 ${left} 件信物中随机获得 1 件。`
+  } else if (choice.relic) {
+    name = relics[choice.relic].name + ' · 信物'
+    effect = relics[choice.relic].text
+    if (choice.relic === 'moon') effect += '开场第 3 张牌就能生效两次。'
+    if (choice.relic === 'mask') effect += '每段攻击多造成 2 点伤害。'
+  } else if (choice.upgrade) {
+    name = '随机强化'
+    const count = run.deck.filter(c => !c.plus).length
+    effect = `从 ${count} 张未强化的牌中随机强化 ${choice.upgrade} 张，直到本局结束。`
+  } else if (choice.remove) {
+    const target = basicToRemove(run)
+    name = target ? '移除「' + cardName(target) + '」' : '移除卡牌'
+    effect = target ? `移除后，牌组剩余 ${run.deck.length - 1} 张牌。` : '没有可移除的初始牌。'
+  } else if (choice.maxHp) {
+    name = '提高生命上限'
+    effect = '同时提高本局的生命上限和当前生命，后续歇脚也可多回复生命。'
+  } else if (choice.life && choice.life < 0) {
+    name = '以生命换铜钱'
+    effect = '花费生命打开旧匣，所得铜钱可在夜市使用。'
+  } else if (choice.life) {
+    const gain = hp - run.hp
+    name = '恢复生命'
+    effect = gain === 0 ? '当前无需治疗。可以直接离开，不消耗任何资源。'
+      : `实际回复 ${gain} 点生命。` + (gain < choice.life ? '超过上限的部分不会保留。' : '不改变生命上限。')
+  } else {
+    name = '收下铜钱'
+    effect = '在夜市可购买卡牌或信物，也可花钱移除一张牌。'
+  }
+  return { name, effect, changes }
+}
+
 function chooseEvent(run: Run, index: number): Feedback {
   const choice = stories[run.seenEvents.at(-1)!].choices[index]
   if (!choice) return reject('请重新选择')
   const error = issue(run, choice)
   if (error) return reject(error)
   const effects: string[] = []
-  if (choice.coins) run.coins += choice.coins
-  if (choice.maxHp) {
-    run.maxHp += choice.maxHp
-    run.hp = Math.min(run.maxHp, run.hp + Math.max(0, choice.maxHp))
-  }
-  if (choice.life) restore(run, choice.life)
+  Object.assign(run, eventResources(run, choice))
   if (choice.relic) {
     const id = choice.relic === 'random' ? chooseRelic(run)! : choice.relic
     addRelic(run, id)

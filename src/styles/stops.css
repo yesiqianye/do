@@ -58,6 +58,23 @@
 .decisions button small { display: block; font-size: .79em; color: #f3e2c5; line-height: 1.6; margin-top: .33em; }
 .decisions button > svg { width: 1.2em; height: 1.2em; color: var(--gold); }
 .decisions button > svg:first-child, .decisions button > img { width: 1.95em; height: 1.95em; object-fit: contain; }
+.story .decisions button[aria-pressed=true] {
+  color: #ffe8ac; background: #e8a44720;
+  box-shadow: inset 3px 0 0 #f1c575, inset 0 1px 0 #f1c57577, inset 0 -1px 0 #f1c57577;
+}
+.story .decisions button[aria-pressed=true] svg { color: #ffda8b; stroke-width: 2.5; }
+.story .vignette-copy { gap: min(1rem, 2.2dvh); }
+.story .decisions button { padding-block: .72em; }
+.event-explanation {
+  display: flex; flex-direction: column; justify-content: center; gap: .23em;
+  width: 100%; max-width: 29em; min-height: 6.05em; padding-inline: .42em;
+  font-size: .89em; line-height: 1.56; color: #fae8c7;
+}
+.event-explanation strong { color: #f7cd83; font-size: 1.09em; }
+.event-explanation small { color: #b8f3df; font-size: 1em; }
+.explain-hint { display: flex; align-items: center; justify-content: center; gap: .52em; color: var(--dim); }
+.explain-hint svg { width: 1.35em; height: 1.35em; }
+.story .brush-button { flex: none; font-size: 1.18em; }
 .market .scene { width: 54%; mask-image: linear-gradient(to right,black 66%,transparent 100%); }
 .market-copy { right: 3%; width: 50%; gap: min(1.4dvh, .72rem); font-size: .96rem; }
 .market-copy .decisions button { padding: .65em .3em; font-size: .93em; }
@@ -91,6 +108,10 @@
 .ending-copy .brush-button { margin-top: .4em; }
 .ending-copy .info-links { width: 100%; margin-top: -.85em; }
 
+@media (orientation: landscape) and (min-height: 541px) {
+  .story .heading { font-size: min(1.96em, 3vw); }
+  .story .heading::before, .story .heading::after { width: min(2.3em, 5vw); }
+}
 @media (orientation: portrait) {
   .reward-inner { gap: 1.75dvh; }
   .reward-inner .heading { font-size: 1.63rem; }
@@ -104,7 +125,13 @@
     width: 100%; height: 46dvh; top: var(--hud);
     mask-image: linear-gradient(black 70%, transparent 100%); object-position: 50% 50%;
   }
-  .story .scene { height: 41.5dvh; mask-image: linear-gradient(black 84%, transparent); object-position: 56% 82%; }
+  .story .vignette-copy {
+    top: 42.5%; gap: 1.12dvh; padding-top: .5dvh;
+    font-size: min(1rem, max(14px, 1.77dvh));
+  }
+  .story .decisions button { padding-block: .61em; }
+  .event-explanation { min-height: 6.52em; font-size: .91em; line-height: 1.42; }
+  .story .scene { height: 37.2dvh; mask-image: linear-gradient(black 84%, transparent); object-position: 56% 82%; }
   .vignette-copy, .market-copy, .ending-copy {
     top: 45%; width: 92%; right: 4%; gap: 1.75dvh; font-size: 1rem;
     padding-bottom: max(env(safe-area-inset-bottom), 2dvh);
@@ -122,10 +149,18 @@
   .ending-copy { top: 43%; width: 86%; left: 7%; gap: 2.2dvh; }
   .ending-copy .heading { font-size: 1.95em; }
 }
+@media (orientation: portrait) and (max-height: 755px) {
+  .story .scene { height: 31.5dvh; }
+  .story .vignette-copy { top: 37.5%; gap: 1dvh; }
+  .story .decisions button { padding-block: .48em; }
+}
 @media (orientation: portrait) and (max-height: 670px) {
-  .story .scene { height: 38.5dvh; }
-  .story .vignette-copy { gap: 1.35dvh; }
-  .story .decisions button { padding-block: .55em; }
+  .story .scene { height: 27dvh; }
+  .story .vignette-copy { top: 34.3%; gap: .87dvh; padding-top: .15dvh; padding-bottom: max(.9dvh, env(safe-area-inset-bottom)); }
+  .story .decisions button { padding-block: .35em; }
+  .story .decisions button small { line-height: 1.3; margin-top: .13em; }
+  .story .vignette-copy > p { line-height: 1.42; }
+  .event-explanation { min-height: 6em; gap: .08em; }
   .market .scene { height: 29%; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
@@ -135,6 +170,12 @@
   .loot { font-size: .93em; }
   .invitation { font-size: .98em; }
   .vignette-copy { gap: 2dvh; width: 44%; right: 3%; }
+  .story .scene { width: 56%; }
+  .story .vignette-copy { gap: 1dvh; padding-block: 1dvh; width: 47%; right: 2%; }
+  .story .decisions button { padding-block: .31em; }
+  .story .decisions button small { line-height: 1.35; }
+  .story .brush-button { min-height: 2.45em; }
+  .event-explanation { min-height: 5.9em; gap: .06em; line-height: 1.32; }
   .vignette-copy .heading { font-size: 1.45em; }
   .vignette-copy > p { line-height: 1.55; }
   .decisions button { padding-block: .48em; }
@@ -146,4 +187,27 @@
   .ending-copy { width: 39%; left: 2%; font-size: 13px; gap: 2.2dvh; }
   .ending-copy .heading { font-size: 1.68em; }
   .ending-copy > p { line-height: 1.57; }
+}
+/* On short landscape screens share the width with the illustration so all
+   choices, their explanation and the confirmation stay together. */
+@media (orientation: landscape) and (max-height: 380px) {
+  .story .vignette-copy {
+    width: 100%; right: 0; display: grid; grid-template-columns: 45% 51%;
+    grid-template-rows: auto auto auto; align-content: center; justify-items: center;
+    padding-inline: 2%; column-gap: 4%; font-size: clamp(13px, 4dvh, 14px);
+  }
+  .story .scene { width: 51%; mask-image: linear-gradient(90deg, #000 74%, transparent); }
+  .story::after {
+    content: ''; position: absolute; inset: var(--hud) 48% 0 0;
+    background: linear-gradient(#06161ef5, #06161ecf 36%, transparent 63%); z-index: -1;
+  }
+  .story .heading { grid-area: 1 / 1; align-self: start; white-space: nowrap; }
+  .story .heading::before, .story .heading::after { width: 5.2vw; }
+  .story .vignette-copy > p {
+    grid-area: 1 / 1 / 3 / 2; align-self: start; margin: 2.4em .25em 0;
+    text-shadow: 0 1px 3px #04121f;
+  }
+  .story .decisions { grid-area: 1 / 2; }
+  .story .event-explanation { grid-area: 2 / 2; }
+  .story .brush-button { grid-area: 3 / 2; }
 }

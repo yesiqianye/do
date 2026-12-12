@@ -56,7 +56,7 @@ jobs:
         run: |
           test -s dist/index.html
           test -f dist/.nojekyll
-          test -s dist/art/title-bg.webp
+          test -s dist/art/title-bg.avif
           rsync -a --delete --exclude=.git dist/ site/
           cd site
           git add --all

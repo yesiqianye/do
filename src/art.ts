@@ -1,9 +1,9 @@
-import { cardInfo } from './game/cards'
-import { options } from './game/route'
-import { areas } from './game/spirits'
-import type { Run } from './game/types'
+import { cardInfo } from './game/cards.ts'
+import { options } from './game/route.ts'
+import { areas } from './game/spirits.ts'
+import type { Run } from './game/types.ts'
 
-export const art = (id: string) => `./art/${id}.webp`
+export const art = (id: string) => `./art/${id}.avif`
 
 const requested = new Set<string>()
 

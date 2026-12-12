@@ -80,6 +80,8 @@
   .hand-1, .hand-2, .hand-3 { --cw: min(30vw, 25dvh); }
   .hand-7, .hand-8 { --cw: min(22.4vw, 18.65dvh); gap: 1.5vw; }
   .hand .held.selected { transform: translateY(-2%) scale(1.03); }
+  .drop-guide > span { padding: .5em .8em; gap: .36em; }
+  .drop-guide small { max-width: 48vw; }
   .battle-bottom {
     position: absolute; bottom: max(1.54dvh, env(safe-area-inset-bottom)); left: 3.6%; right: 3.6%;
     height: 14%; display: flex; align-items: center; justify-content: space-between; gap: 1.8vw;

@@ -2,14 +2,14 @@
   position: absolute; left: 0; right: 0; top: 0; z-index: 15;
   height: var(--hud); padding: 0 max(1.65vw, env(safe-area-inset-right)) 0 max(2.45vw, env(safe-area-inset-left));
   display: flex; justify-content: space-between; align-items: center;
-  background: #091217f7 url('/art/title-bg.webp') left top / 400% auto;
+  background: #091217f7 url('/art/title-bg.avif') left top / 400% auto;
   box-shadow: 0 4px 14px #0611164a;
   font-size: min(1.84vw, var(--hud) * .5); line-height: 1.16;
   font-variant-numeric: tabular-nums;
 }
 .hud::after {
   content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: max(2px, .13em);
-  background: var(--gold) url('/art/frame.webp') center top / 35% auto;
+  background: var(--gold) url('/art/frame.avif') center top / 35% auto;
   clip-path: polygon(0 20%, 5% 45%, 9% 0, 13% 30%, 26% 25%, 32% 0, 40% 32%, 52% 10%, 63% 28%, 73% 39%, 79% 2%, 85% 18%, 96% 0, 100% 24%,100% 85%, 91% 63%, 86% 94%, 68% 77%, 61% 96%, 45% 74%, 35% 97%, 18% 69%, 9% 100%, 0 72%);
   pointer-events: none;
 }

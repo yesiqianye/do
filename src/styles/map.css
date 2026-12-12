@@ -72,7 +72,7 @@
 @media (orientation: landscape) {
   .route-copy:not(.water-0)::before {
     content: ""; position: absolute; inset: -22% 12%; z-index: -1; opacity: .82;
-    background: url('/art/ink.webp') center / 100% 100% no-repeat;
+    background: url('/art/ink.avif') center / 100% 100% no-repeat;
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
@@ -92,7 +92,7 @@
   .stop > span:not(:empty) { background: #07191eeb; padding: .08em .38em; border-radius: .4em; }
   .stop.boss { width: calc(var(--node) * 1.29); }
   .stop.boss > span:not(:empty) { padding: .04em .7em; margin-top: -.79em; }
-  .route-copy { width: 100%; left: 0; top: auto; bottom: 1.9%; padding: 1em .6em; background: url('/art/ink.webp') center / 110% 100% no-repeat; }
+  .route-copy { width: 100%; left: 0; top: auto; bottom: 1.9%; padding: 1em .6em; background: url('/art/ink.avif') center / 110% 100% no-repeat; }
   .route-copy h2 { font-size: min(5.1vw, 2.86dvh); }
   .route-copy p { font-size: min(3.58vw, 1.94dvh); letter-spacing: .06em; }
 }

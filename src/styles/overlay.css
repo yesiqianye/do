@@ -4,7 +4,7 @@
   width: min(93vw, 39rem);
   max-width: unset;
   max-height: 92dvh;
-  background: #0a1c22 url('/art/map-bg.webp') center / 360% 360%;
+  background: #0a1c22 url('/art/map-bg.avif') center / 360% 360%;
   color: var(--cream);
   border: 1px solid #e7bc74;
   box-shadow: 0 12px 80px #000a, 0 0 0 3px #08181b, 0 0 0 4px #bb9156;

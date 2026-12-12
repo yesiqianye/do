@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { existsSync } from 'node:fs'
+import { art } from '../src/art.ts'
 import { cardIds, cardInfo, cardPrice, relics, relicIds } from '../src/game/cards.ts'
 import { HAND_LIMIT, intent } from '../src/game/combat.ts'
 import { stories } from '../src/game/events.ts'
@@ -25,7 +26,7 @@ test('all playable encounters, cards, relics and map icons have their own local 
     'frame', 'red', 'ink', 'lantern', 'leaf', 'draw', 'discard',
   ]
   assert.equal(new Set(artwork).size, artwork.length)
-  for (const file of artwork) assert.ok(existsSync('public/art/' + file + '.webp'), file)
+  for (const file of artwork) assert.ok(existsSync('public/' + art(file)), file)
 })
 
 test('every route has eight connected stops per chapter, no unreachable nodes or dead ends', () => {

@@ -8,7 +8,7 @@ export const stops = {
   boss:  { name: '守关', hint: '击败守关者，穿越这片水域。' },
   shop:  { name: '商店', hint: '用铜钱购买卡牌与信物，或移除一张牌。' },
   rest:  { name: '歇脚', hint: '恢复生命，或选择一张牌进行强化。' },
-  event: { name: '奇遇', hint: '水边的奇遇。你的决定将改变这段旅程。' },
+  event: { name: '奇遇', hint: '随机遇见一段故事。先看代价和收获，再确定选择。' },
 }
 export type StopType = keyof typeof stops
 export interface Stop {
