@@ -1,0 +1,83 @@
+name: Test and publish Nightferry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightferry-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: game
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: game
+          path: dist
+      - name: Update the Pages branch
+        run: |
+          test -s dist/index.html && test -f dist/.nojekyll
+          rsync -a --delete --exclude=.git dist/ site/
+          cd site
+          git add --all
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish Nightferry from ${GITHUB_SHA::8}"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Request and verify the Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          target=$(git -C site rev-parse HEAD)
+          api="repos/$GITHUB_REPOSITORY/pages/builds"
+          if [ "$(gh api "$api/latest" --jq '.commit + ":" + .status')" = "$target:built" ]; then exit 0; fi
+          # Pushes authenticated with GITHUB_TOKEN do not trigger a branch build on their own.
+          gh api --method POST "$api" --silent
+          for attempt in {1..45}; do
+            state=$(gh api "$api/latest" --jq '.commit + ":" + .status')
+            if [ "$state" = "$target:built" ]; then exit 0; fi
+            if [ "$state" = "$target:errored" ]; then break; fi
+            sleep 6
+          done
+          echo "Pages did not publish $target"
+          exit 1
