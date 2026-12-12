@@ -1,7 +1,7 @@
 export const areas = [
-  { title: '壹 · 枫津', name: '枫津', scene: 'battle', boss: 'stag', elite: 'tiger', foes: ['wolf', 'toad', 'crane'] },
-  { title: '贰 · 雪寺', name: '雪寺', scene: 'snow', boss: 'phoenix', elite: 'lion', foes: ['leopard', 'owl', 'yak'] },
-  { title: '叁 · 溟海', name: '溟海', scene: 'ocean', boss: 'dragon', elite: 'turtle', foes: ['serpent', 'koi', 'crab'] },
+  { title: '壹 · 枫津', name: '枫津', scene: 'battle', chart: 'map-bg', rest: 'rest', boss: 'stag', elite: 'tiger', foes: ['wolf', 'toad', 'crane'] },
+  { title: '贰 · 雪寺', name: '雪寺', scene: 'snow', chart: 'snow-map', rest: 'snow-rest', boss: 'phoenix', elite: 'lion', foes: ['leopard', 'owl', 'yak'] },
+  { title: '叁 · 溟海', name: '溟海', scene: 'ocean', chart: 'ocean-map', rest: 'ocean-rest', boss: 'dragon', elite: 'turtle', foes: ['serpent', 'koi', 'crab'] },
 ] as const
 
 export const difficulties = [

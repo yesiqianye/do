@@ -72,13 +72,15 @@ jobs:
         run: |
           target=$(git -C site rev-parse HEAD)
           api="repos/$GITHUB_REPOSITORY/pages/builds"
-          if [ "$(gh api "$api/latest" --jq '.commit + ":" + .status')" = "$target:built" ]; then exit 0; fi
-          # Pushes authenticated with GITHUB_TOKEN do not trigger a branch build on their own.
-          gh api --method POST "$api" --silent
+          # Give the branch build time to appear. Only request one explicitly
+          # if GitHub hasn't started a build for this commit.
           for attempt in {1..45}; do
             state=$(gh api "$api/latest" --jq '.commit + ":" + .status')
             if [ "$state" = "$target:built" ]; then exit 0; fi
             if [ "$state" = "$target:errored" ]; then break; fi
+            if [[ $attempt == 4 && $state != "$target:"* ]]; then
+              gh api --method POST "$api" --silent
+            fi
             sleep 6
           done
           echo "Pages did not publish $target"

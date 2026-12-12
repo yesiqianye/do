@@ -69,6 +69,12 @@
 }
 .route-copy h2 { font-size: min(2.14vw, 4.3dvh); }
 .route-copy p { font-size: max(12px, 1.25 * var(--s)); margin-top: .26em; letter-spacing: .16em; }
+@media (orientation: landscape) {
+  .route-copy:not(.water-0)::before {
+    content: ""; position: absolute; inset: -22% 12%; z-index: -1; opacity: .82;
+    background: url('/art/ink.webp') center / 100% 100% no-repeat;
+  }
+}
 @media (orientation: landscape) and (max-height: 530px) {
   .route { --node: 10.5dvh; }
   .graph { top: 29%; height: 34%; }

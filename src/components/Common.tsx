@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { Settings, Volume2, VolumeX, X } from 'lucide-react'
 import { sound } from '../audio'
+import { art } from '../art'
 
-export const art = (id: string) => `./art/${id}.webp`
+export { art }
 export const vars = (values: Record<string, number | string>) => values as CSSProperties
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>

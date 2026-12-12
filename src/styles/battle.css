@@ -208,7 +208,7 @@
   font-size: calc(2.86 * var(--s)); color: #401d08;
   text-shadow: 0 1px 4px #fffbba; font-variant-numeric: tabular-nums;
 }
-.energy img { width: 100%; filter: drop-shadow(0 0 .42em #ff971370); }
+.energy img { width: 100%; aspect-ratio: 280/399; filter: drop-shadow(0 0 .42em #ff971370); }
 .energy span {
   position: absolute; width: 100%; left: 0; top: 42.5%;
   transform: translateY(-50%); font-family: Georgia, "Times New Roman", serif;

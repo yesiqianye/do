@@ -77,10 +77,14 @@ export function Rest({ run, dispatch }: StopProps) {
   const canUpgrade = run.deck.some(c => !c.plus)
   const heal = Math.min(run.maxHp - run.hp, restAmount(run))
   return <section className="encounter vignette">
-    <img className="scene" src={art('rest')} alt="小白在枫树下的篝火旁歇脚" />
+    <img className="scene" src={art(areas[run.chapter].rest)} alt="小白在篝火旁歇脚" />
     <div className="vignette-copy">
       <Heading>歇脚</Heading>
-      <p>火上煮着茶，河边只听得见枯枝爆裂的轻响。再过一会儿，船就要开了。</p>
+      <p>{[
+        '火上煮着茶，河边只听得见枯枝爆裂的轻响。再过一会儿，船就要开了。',
+        '檐角落下的雪，在炭火旁化成一小滩水。寺里的晚钟敲过几声，爪子总算暖和了。',
+        '浪花在洞口碎成白沫。小白把茶壶往火边推了推，听着潮声，等风小一些。',
+      ][run.chapter]}</p>
       <div className="decisions">
         <button disabled={!heal && canUpgrade} onClick={() => dispatch({ type: 'rest' })}>
           <Heart /><span><b>小憩片刻</b><small>{heal ? `回复 ${heal} 点生命` : '生命已满'}</small></span><ChevronRight />
@@ -96,7 +100,7 @@ export function Rest({ run, dispatch }: StopProps) {
 
 export function EventStop({ run, dispatch }: StopProps) {
   const story = stories[run.seenEvents.at(-1)!]
-  return <section className="encounter vignette">
+  return <section className="encounter vignette story">
     <img className="scene" src={art(story.scene)} alt="" />
     <div className="vignette-copy">
       <Heading>{story.title}</Heading>

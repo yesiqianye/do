@@ -19,8 +19,10 @@ test('all playable encounters, cards, relics and map icons have their own local 
     ...relicIds.map(id => 'relics/' + relics[id].art),
     ...[...spiritIds, 'fox', 'jump', 'rise', 'sit', 'crouch'].map(id => 'spirits/' + id),
     ...Object.keys(stops).map(id => 'tokens/' + id),
-    ...areas.flatMap(a => [a.scene + '-phone', a.scene + '-bg']),
-    'title-bg', 'mobile-bg', 'map-bg', 'dawn-bg', 'lotus', 'tree', 'rest', 'shop',
+    ...areas.flatMap(a => [a.scene + '-phone', a.scene + '-bg', a.chart, a.rest]),
+    ...stories.map(story => story.scene),
+    'title-bg', 'mobile-bg', 'wide-bg', 'tablet-bg', 'dawn-bg', 'shop', 'title-mark',
+    'frame', 'red', 'ink', 'lantern', 'leaf', 'draw', 'discard',
   ]
   assert.equal(new Set(artwork).size, artwork.length)
   for (const file of artwork) assert.ok(existsSync('public/art/' + file + '.webp'), file)

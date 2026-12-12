@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { sound } from './audio'
+import { prepareArt } from './art'
 import type { Preferences } from './audio'
 import { makeRoute } from './game/route'
 import { newSeed } from './game/random'
@@ -42,6 +43,8 @@ function App() {
   useEffect(() => {
     sound.configure(prefs, phase === 'battle' ? (boss ? 2 : 1) : 0)
   }, [prefs, phase, boss])
+
+  useEffect(() => prepareArt(run, save.run), [run, save.run])
 
   function toast(value: string) {
     window.clearTimeout(messageTimer.current)

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { options, stops } from '../game/route'
 import type { Stop } from '../game/route'
-import { spirits } from '../game/spirits'
+import { areas, spirits } from '../game/spirits'
 import type { Run } from '../game/types'
 import { art, Heading, IconButton, Motes, vars } from './Common'
 import '../styles/map.css'
@@ -39,7 +39,7 @@ export function RouteMap({ run, travel }: { run: Run; travel?: (row: number) => 
   })))
   const highlight = focus && describe(focus)
   return <section className={`route${travel ? '' : ' readonly'}`} aria-label="行旅地图">
-    <div className="backdrop"><img src={art('map-bg')} alt="" /></div>
+    <div className="backdrop"><img src={art(areas[run.chapter].chart)} alt="" /></div>
     <Motes chapter={run.chapter} />
     <div className="graph">
       {(['desktop', 'mobile'] as const).map(device =>
@@ -70,7 +70,7 @@ export function RouteMap({ run, travel }: { run: Run; travel?: (row: number) => 
         </button>
       }))}
     </div>
-    <div className="route-copy">
+    <div className={'route-copy water-' + run.chapter}>
       <Heading>{highlight?.title ?? (travel ? '选择下一处渡口' : '行旅地图')}</Heading>
       <p>{highlight?.hint ?? (travel ? '沿亮起的航线前行' : `第 ${run.phase === 'map' ? step : path.length} 渡 / 共 8 渡 · 可点按查看详情`)}</p>
     </div>

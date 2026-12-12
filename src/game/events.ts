@@ -14,7 +14,7 @@ export interface Choice {
 }
 export interface Story {
   title: string
-  scene: 'lotus' | 'tree'
+  scene: string
   intro: string
   choices: Choice[]
 }
@@ -38,7 +38,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '风的回音', scene: 'tree',
+    title: '风的回音', scene: 'wind',
     intro: '山风穿过老树的空心，传来一段古老的调子。你认出它是母亲从前哼过的歌。',
     choices: [
       { label: '跟着哼唱', detail: '回复 12 点生命', life: 12 },
@@ -46,7 +46,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '水中月', scene: 'lotus',
+    title: '水中月', scene: 'twomoons',
     intro: '船下映着两个月亮。一个跟着波纹游走，另一个偷偷眨了眨眼。',
     choices: [
       { label: '伸爪捞月', detail: '失去 7 点生命，获得「月牙坠」', life: -7, relic: 'moon' },
@@ -55,7 +55,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '空白的信', scene: 'tree',
+    title: '空白的信', scene: 'letter',
     intro: '树洞里躺着一封空白的信。纸背有一行娟秀的小字。写下想忘记的事吧。',
     choices: [
       { label: '忘记一段往事', detail: '移除一张未强化的初始牌，优先移除「狐火」', remove: true },
@@ -63,7 +63,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '沉船的旧匣', scene: 'lotus',
+    title: '沉船的旧匣', scene: 'chest',
     intro: '几盏河灯围着一只漆匣打转。匣上生满了青苔，锁眼里透出微弱的金光。',
     choices: [
       { label: '潜入水下', detail: '失去 8 点生命，获得 75 枚铜钱', life: -8, coins: 75 },
@@ -72,7 +72,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '无主的面具', scene: 'tree',
+    title: '无主的面具', scene: 'mask',
     intro: '一张彩绘面具挂在树干上，眉眼竟和你一模一样。它说，你们可以交换影子。',
     choices: [
       { label: '交换影子', detail: '生命上限减少 5 点，获得「狐面」', maxHp: -5, relic: 'mask' },
@@ -80,7 +80,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '百年莲子', scene: 'lotus',
+    title: '百年莲子', scene: 'seeds',
     intro: '莲心里藏着两颗种子。一颗红得发亮，一颗透着寒意。只能带走其中一颗。',
     choices: [
       { label: '选红莲子', detail: '获得强化的「余烬」', card: 'ember', plus: true },
@@ -88,7 +88,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '不老泉', scene: 'tree',
+    title: '不老泉', scene: 'spring',
     intro: '老树的根须间渗出一缕泉水。倒影里的小狐狸又变回了幼时的样子。',
     choices: [
       { label: '喝一小口', detail: '生命上限与当前生命各增加 7 点', maxHp: 7 },
@@ -96,7 +96,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '迷途灯市', scene: 'lotus',
+    title: '迷途灯市', scene: 'market',
     intro: '无人的小舟从雾里驶来。船头的木牌上写着「只收铜钱，不问来处」。',
     choices: [
       { label: '挑一件包裹', detail: '花 39 枚铜钱，获得随机信物', coins: -39, relic: 'random' },
@@ -105,7 +105,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '孤松听雷', scene: 'tree',
+    title: '孤松听雷', scene: 'storm',
     intro: '一道白光擦过枝头，树皮上留下一串金色的印痕。树梢却落下一捧柔软的松针。',
     choices: [
       { label: '细看雷痕', detail: '失去 5 点生命，获得强化的「惊雷」', life: -5, card: 'thunder', plus: true },
@@ -113,7 +113,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    title: '天河遗珠', scene: 'lotus',
+    title: '天河遗珠', scene: 'pearl',
     intro: '水里藏着满天星斗。你一低头，有颗星正好跳进怀里，化作一颗温热的珠子。',
     choices: [
       { label: '藏进灯里', detail: '随机强化 1 张牌，回复 5 点生命', upgrade: 1, life: 5 },
