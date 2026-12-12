@@ -54,7 +54,9 @@ jobs:
           path: dist
       - name: Update the Pages branch
         run: |
-          test -s dist/index.html && test -f dist/.nojekyll
+          test -s dist/index.html
+          test -f dist/.nojekyll
+          test -s dist/art/title-bg.webp
           rsync -a --delete --exclude=.git dist/ site/
           cd site
           git add --all

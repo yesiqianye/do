@@ -62,11 +62,14 @@ export function Hand({ run, blocked, play, end }: Props) {
     if (!start || e.pointerId !== start.id) return
     const button = e.currentTarget
     drag.current = null
+    const moved = button.classList.contains('dragging')
     button.classList.remove('dragging', 'ready')
     button.style.removeProperty('--dx')
     button.style.removeProperty('--dy')
     const distance = Math.hypot(start.x - e.clientX, start.y - e.clientY)
-    if (cancelled || distance > 9) {
+    // Returning a dragged card to its starting point cancels the play, even
+    // when the browser also emits a synthetic click at that point.
+    if (cancelled || moved || distance > 9) {
       skipClick.current = true
       select(undefined)
       setHover(undefined)
@@ -110,6 +113,7 @@ export function Hand({ run, blocked, play, end }: Props) {
           }}
           onPointerUp={e => release(e)}
           onPointerCancel={e => release(e, true)}
+          onLostPointerCapture={e => release(e, true)}
           onClick={e => {
             if (blocked || (e.detail && skipClick.current)) return
             if (e.detail && touch.current && !selectedCard) {
