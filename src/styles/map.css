@@ -1,0 +1,92 @@
+.map-dialog {
+  padding: 0; margin: 0; border: 0; width: 100%; max-width: none;
+  height: 100dvh; max-height: none; background: #0d2227; color: var(--cream);
+}
+.map-dialog > .icon-button { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1.5rem; }
+.route {
+  --node: min(6.05vw, 10.3dvh);
+  --trail: max(2px, .24 * var(--s));
+  position: absolute; inset: 0; isolation: isolate;
+  animation: reveal .28s ease-out;
+}
+.graph {
+  position: absolute; left: 7.65%; width: 83.55%; top: 32.7%; height: 30.3%;
+}
+.paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.paths.mobile { display: none; }
+.paths path {
+  stroke: #f7ce79; fill: none; stroke-linecap: round; stroke-width: var(--trail);
+  stroke-dasharray: .01px calc(var(--trail) * 2.24); opacity: .84;
+}
+.paths .open { stroke: #ffdd89; opacity: 1; filter: drop-shadow(0 0 3px #ff6922); animation: sailing 5s infinite linear; }
+.paths .past { stroke: #fff0be; stroke-dasharray: none; opacity: .9; }
+.paths .off { opacity: .21; }
+@keyframes sailing { to { stroke-dashoffset: calc(var(--trail) * -33.6 - .15px); } }
+.stop {
+  font-size: max(13px, 1.37 * var(--s)); width: var(--node); aspect-ratio: 1;
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%);
+  color: var(--cream); transition: filter .2s, opacity .2s; cursor: help;
+  border-radius: 50%; background: #0d171c; box-shadow: 0 2px 6px #030a0da8;
+}
+.stop img { width: 100%; height: 100%; object-fit: contain; transition: transform .16s; }
+.stop.boss { width: calc(1.52 * var(--node)); box-shadow: 0 0 1.6em #e2392b88; }
+.stop.boss img { transform: scale(1.08); }
+.stop > span {
+  width: max-content; position: absolute; left: 50%; top: 104%; transform: translateX(-50%);
+  text-shadow: 0 2px 2px #000, 0 1px 7px #000; letter-spacing: .13em; padding-left: .13em;
+}
+.stop.boss > span:not(:empty) {
+  display: block; background: #1f1511; border: 1px solid var(--gold);
+  padding: .12em 1.25em; border-radius: 1em; margin-top: -.5em;
+}
+.stop.reached img { visibility: hidden; }
+.stop.reached {
+  border: 2px solid var(--gold); outline: 1px solid #ffe29988; outline-offset: -5px; background: #11232b;
+}
+.stop.reached svg {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--gold);
+  width: 61%; height: 61%; stroke-width: 3.3;
+}
+.stop.missed { opacity: .44; }
+.stop.next {
+  color: #ffefbd; background: #351505; cursor: pointer;
+  box-shadow: 0 0 .45em .12em #ff933a, 0 0 .85em .29em #f4361daa;
+}
+.stop.next::before {
+  content: ""; position: absolute; inset: -4%; border-radius: 50%;
+  border: 1px solid #ffe7a5; box-shadow: 0 0 .25em #ffa950;
+  animation: pulse-route 1.6s ease-out infinite; pointer-events: none;
+}
+.stop.next img { filter: sepia(.23) brightness(1.4); }
+@keyframes pulse-route { from { transform: scale(.93); opacity: 1; } to { transform: scale(1.24); opacity: 0; } }
+@media (hover: hover) {
+  .stop:hover { filter: brightness(1.19); }
+  .stop.next:hover img { transform: scale(1.1); }
+}
+.route-copy {
+  width: 59%; left: 20.5%; position: absolute; top: 85.6%; text-align: center;
+  text-shadow: 0 1px 3px black, 0 2px 12px black;
+}
+.route-copy h2 { font-size: min(2.14vw, 4.3dvh); }
+.route-copy p { font-size: max(12px, 1.25 * var(--s)); margin-top: .26em; letter-spacing: .16em; }
+@media (orientation: landscape) and (max-height: 530px) {
+  .route { --node: 10.5dvh; }
+  .graph { top: 29%; height: 34%; }
+  .stop { font-size: 3.3dvh; }
+  .route-copy { top: 83.8%; }
+  .route-copy p { font-size: 3.1dvh; }
+}
+@media (orientation: portrait) {
+  .route { --node: min(12.8vw, 5.78dvh); --trail: clamp(1.8px, .32dvh, 3px); }
+  .route .backdrop img { object-fit: cover; object-position: left; }
+  .graph { left: 20%; top: 15%; width: 60%; height: 62.5%; }
+  .paths.desktop { display: none; }
+  .paths.mobile { display: block; }
+  .stop { left: calc(var(--y) * 1%); top: calc(100% - var(--x) * 1%); font-size: max(10.5px, min(1.68dvh, 3.85vw)); }
+  .stop > span:not(:empty) { background: #07191eeb; padding: .08em .38em; border-radius: .4em; }
+  .stop.boss { width: calc(var(--node) * 1.29); }
+  .stop.boss > span:not(:empty) { padding: .04em .7em; margin-top: -.79em; }
+  .route-copy { width: 100%; left: 0; top: auto; bottom: 1.9%; padding: 1em .6em; background: url('/art/ink.webp') center / 110% 100% no-repeat; }
+  .route-copy h2 { font-size: min(5.1vw, 2.86dvh); }
+  .route-copy p { font-size: min(3.58vw, 1.94dvh); letter-spacing: .06em; }
+}

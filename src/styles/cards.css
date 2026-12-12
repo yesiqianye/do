@@ -1,0 +1,55 @@
+.card-button {
+  display: block; position: relative; width: var(--cw, 10.9rem); aspect-ratio: 2 / 3;
+  background: transparent; border-radius: 6%; color: #2e1509; isolation: isolate;
+  text-align: center; transition: transform .18s ease, filter .18s ease;
+  box-shadow: 0 3px 9px #0008;
+}
+.card-face {
+  container-type: inline-size; position: relative;
+  width: 100%; height: 100%; aspect-ratio: 2 / 3;
+  border-radius: 6% / 4%; overflow: hidden;
+  line-height: 1.2; color: #291406;
+  background: #091b1d; isolation: isolate;
+}
+.card-face img { position: absolute; width: 100%; left: 0; top: 0; }
+.card-face .card-paint { height: 50%; object-fit: cover; }
+.card-face .card-frame { height: 100%; clip-path: url(#card-window); }
+.card-cost {
+  font: bold 16.1cqw/1 Georgia, "Times New Roman", serif;
+  position: absolute; display: grid; place-items: center; top: 1.7%; left: 2.8%;
+  background: #10181ef7; color: #ffebbc; width: 24.3%; aspect-ratio: 1;
+  border-radius: 50%; border: max(1px, .89cqw) solid #f5ce80;
+  box-shadow: 0 .65cqw 1.8cqw #000a;
+}
+.card-face strong {
+  position: absolute; top: 50.7%; left: 7%; width: 86%; text-align: center;
+  font-size: 14cqw; font-weight: 700; line-height: 1.29; letter-spacing: .06em;
+  padding-left: .06em;
+}
+.card-face strong::after {
+  content: ""; height: 2.1cqw; width: 76%;
+  margin: 1.9cqw auto 0; display: block;
+  background: #ab6327;
+  clip-path: polygon(0 50%,2% 0,4% 39%,96% 39%,98% 0,100% 50%,98% 100%,96% 61%,4% 61%,2% 100%);
+}
+.card-face.enhanced strong { color: #096151; }
+.card-face sup { font: 900 10cqw/1 Georgia, serif; vertical-align: top; margin-left: -.02em; color: #057865; }
+.card-face .rules {
+  position: absolute; top: 65%; left: 6%;
+  width: 88%; height: 26%; display: grid; align-content: center;
+  padding-bottom: 1.3cqw; text-align: center; text-wrap: balance;
+  line-height: 1.37; font-size: 9.05cqw; font-weight: 700;
+}
+.card-face .rules.dense { font-size: 8.28cqw; line-height: 1.34; }
+.deck-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 43%), 1fr));
+  gap: clamp(9px, 1.35vw, 20px);
+}
+.deck-grid .card-button { width: 100%; }
+.card-button:disabled { filter: saturate(.36) brightness(.73); opacity: 1; }
+@media (hover: hover) {
+  button.card-button:enabled:hover { transform: translateY(-.25rem); filter: brightness(1.06) drop-shadow(0 0 .5rem #ffd98877); }
+}
+@media (max-width: 650px) {
+  .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
