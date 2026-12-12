@@ -47,6 +47,7 @@ export function Hand({ run, blocked, play, end }: Props) {
   const [hover, setHover] = useState<number>()
   const [touch, setTouch] = useState(false)
   const [dragging, setDragging] = useState<{ uid: number; line: number; ready: boolean }>()
+  const hand = useRef<HTMLDivElement>(null)
   const drag = useRef<Drag | null>(null)
   const skipClick = useRef(false)
   const focused = b.hand.find(c => c.uid === (dragging?.uid ?? selected ?? hover))
@@ -72,9 +73,17 @@ export function Hand({ run, blocked, play, end }: Props) {
 
   useEffect(() => {
     function cancel() { cancelDrag() }
+    // A quick drag can be treated as a fling, swallowing the next tap on
+    // another control. Consume only real drags, leaving taps to native click.
+    function preventFling(e: TouchEvent) {
+      if (drag.current?.moved && e.cancelable) e.preventDefault()
+    }
+    const row = hand.current!
+    row.addEventListener('touchmove', preventFling, { passive: false })
     window.addEventListener('blur', cancel)
     window.addEventListener('resize', cancel)
     return () => {
+      row.removeEventListener('touchmove', preventFling)
       window.removeEventListener('blur', cancel)
       window.removeEventListener('resize', cancel)
     }
@@ -170,7 +179,7 @@ export function Hand({ run, blocked, play, end }: Props) {
   }
 
   return <>
-    <div className={`hand hand-${Math.min(8, count)}`} aria-label="手牌">
+    <div ref={hand} className={`hand hand-${Math.min(8, count)}`} aria-label="手牌">
       {b.hand.map((card, i) => {
         const spec = cardInfo(card)
         const position = i - (count - 1) / 2

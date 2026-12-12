@@ -44,6 +44,8 @@ npm run build
 npm run preview
 ```
 
+浏览器交互测试另用 `npx playwright install chromium` 安装测试浏览器，再运行 `npm run test:ui`。已有 Chromium 时可以设置 `CHROMIUM_PATH` 指向它的可执行文件。测试覆盖点选与拖回、触屏连出两张后结束回合，以及奇遇改选与确认。
+
 生产构建输出到 `dist/`，所有图片、字体和脚本都使用相对路径，可部署在 `/do/` 子目录。开发服务器和预览服务器默认使用同一端口，切换时先退出前者。
 
 推送到 `main` 后，[GitHub Actions](https://github.com/yesiqianye/do/actions/workflows/pages.yml) 会安装锁定版本的依赖、运行测试和类型检查、构建静态站点。成功后，工作流将产物同步至 `gh-pages` 并检查 Pages 的发布结果。发布分支由工作流维护，修改游戏请直接改 `main` 的源码。
